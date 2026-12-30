@@ -1,0 +1,28 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  plugin_test:
+    name: asdf plugin test
+    strategy:
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: asdf-vm/actions/setup@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: asdf_plugin_test
+        run: |
+          asdf plugin add ansible https://github.com/lakshanwd/asdf-ansible.git
+          asdf install ansible latest
+          asdf set -u ansible latest
+          ansible --version
